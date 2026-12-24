@@ -1,50 +1,51 @@
-# iBuilderNX documentation
+# Tài liệu iBuilderNX
 
-Start with [ARCHITECTURE.md](ARCHITECTURE.md). Paths are written from the repository root. Some documents are in
-French (marked FR); they are the working notes of the part they describe.
+Bắt đầu với [ARCHITECTURE.md](ARCHITECTURE.md) để xem tổng quan kiến trúc. Các đường dẫn trong tài liệu tính từ thư mục gốc của repo. Một số tài liệu ghi chú nội bộ bằng tiếng Pháp được đánh dấu **(FR)**.
 
-## Overview and building
+## Tổng quan và build
 
-* [ARCHITECTURE.md](ARCHITECTURE.md): the chain end to end (stages, crates, the app, the engine host, where data lives on the phone, the exported IPA layout).
-* [APP.md](APP.md): the SwiftUI app: layers, tabs, sources, mods, the build queue.
-* [BUILDING.md](BUILDING.md): what the build needs, gates and tests, the IPA, fonts, the framework id, the shipped and next engine hosts, CI, releases and the SideStore / AltStore source.
-* [RELEASE-PIPELINE.md](RELEASE-PIPELINE.md) (FR): the SideStore source, `scripts/release-local.sh` and the engine-bump workflow.
-* [LOCALIZATION.md](LOCALIZATION.md): the app's nine languages and the localization scripts.
-* [DIAGNOSTICS.md](DIAGNOSTICS.md): the app's hidden diagnostics folder and how to fetch it.
-* Contributor rules: [../CONTRIBUTING.md](../CONTRIBUTING.md). Security: [../SECURITY.md](../SECURITY.md). Licenses: [../NOTICE.md](../NOTICE.md).
+* [ARCHITECTURE.md](ARCHITECTURE.md): luồng xử lý từ đầu đến cuối, các stage, crate, app, engine host, nơi lưu dữ liệu trên điện thoại và cấu trúc IPA đã xuất.
+* [APP.md](APP.md): app SwiftUI, các lớp, tab, nguồn game, mod và hàng đợi build.
+* [BUILDING.md](BUILDING.md): yêu cầu build, các bước kiểm tra, IPA, font, framework id, engine host và quy trình CI/phát hành.
+* [RELEASE-PIPELINE.md](RELEASE-PIPELINE.md) (FR): nguồn SideStore, `scripts/release-local.sh` và workflow cập nhật engine.
+* [LOCALIZATION.md](LOCALIZATION.md): mười ngôn ngữ của app và các script bản địa hóa.
+* [DIAGNOSTICS.md](DIAGNOSTICS.md): thư mục chẩn đoán ẩn của app và cách lấy dữ liệu.
+* Quy tắc đóng góp: [../CONTRIBUTING.md](../CONTRIBUTING.md). Bảo mật: [../SECURITY.md](../SECURITY.md). Giấy phép: [../NOTICE.md](../NOTICE.md).
 
 ## Engine
 
-* [ENGINE.md](ENGINE.md): the engine host, `engine-patches/` and `engine-patches-next/`, how the host is rebuilt and tested, the `DM_*` switches.
-* [ENGINE-UPSTREAM-SYNC.md](ENGINE-UPSTREAM-SYNC.md) (FR): moving to a newer nxnative / NX2Apple base.
-* [ENGINE-ACCEL.md](ENGINE-ACCEL.md) (FR): what the engine actually offers for the acceleration flags.
-* [ENGINE-LOOKAHEAD.md](ENGINE-LOOKAHEAD.md) (FR): the MSAA resolve fusion look-ahead, checked against the engine.
-* [HOST-OTA.md](HOST-OTA.md) (FR): signed profile packs and engine host updates (`hc-ota`).
-* [UPSTREAM-PROFILES.md](UPSTREAM-PROFILES.md): profiling a game the app does not bundle from the engine repository's tables.
-* [PERFORMANCE-TUNING.md](PERFORMANCE-TUNING.md) (FR): the per-game performance options and presets.
-* [MEMORYLESS-PROOF.md](MEMORYLESS-PROOF.md) (FR): the on-device protocol that checks the memoryless render path.
+* [ENGINE.md](ENGINE.md): engine host, `engine-patches/` và `engine-patches-next/`, cách build và kiểm tra host, các tùy chọn `DM_*`.
+* [ENGINE-UPSTREAM-SYNC.md](ENGINE-UPSTREAM-SYNC.md) (FR): chuyển sang nền tảng nxnative / NX2Apple mới hơn.
+* [ENGINE-ACCEL.md](ENGINE-ACCEL.md) (FR): giải thích các tùy chọn tăng tốc của engine.
+* [ENGINE-LOOKAHEAD.md](ENGINE-LOOKAHEAD.md) (FR): cơ chế gộp MSAA resolve look-ahead và cách đối chiếu với engine.
+* [HOST-OTA.md](HOST-OTA.md) (FR): gói profile có chữ ký và cập nhật engine host (`hc-ota`).
+* [UPSTREAM-PROFILES.md](UPSTREAM-PROFILES.md): lấy profile cho game app chưa đóng gói từ bảng của repo engine.
+* [PERFORMANCE-TUNING.md](PERFORMANCE-TUNING.md) (FR): tùy chọn hiệu năng và preset theo game.
+* [MEMORYLESS-PROOF.md](MEMORYLESS-PROOF.md) (FR): quy trình trên thiết bị để kiểm tra đường render memoryless.
 
-## Shaders
+## Shader
 
-* [SHADERS-PREPARE.md](SHADERS-PREPARE.md) (FR): "Prepare shaders": compiling a built game's libraries before playing.
-* [SHADERS-OCARINA.md](SHADERS-OCARINA.md) (FR): the shaders of one heavy game, measured, and the on-device cache.
-* [SHADER-CHAIN-PORT.md](SHADER-CHAIN-PORT.md) (FR): porting stage 3 to the next engine's shader chain.
-* [SHADER-SPLIT-PORT-v153.md](SHADER-SPLIT-PORT-v153.md) (FR): the same for the shader split step.
-* [SHADER-CHAIN-PORT-v154.md](SHADER-CHAIN-PORT-v154.md) (FR) and [SHADER-SPLIT-PORT-v154.md](SHADER-SPLIT-PORT-v154.md) (FR): the move to the v1.5.4 shader chain.
-* [PLAN-ONDEVICE-AIR-COMPILER.md](PLAN-ONDEVICE-AIR-COMPILER.md) (FR): the plan for an on-device `.metallib` compiler (`ibuilder-air`).
+* [SHADERS-PREPARE.md](SHADERS-PREPARE.md) (FR): biên dịch trước thư viện shader của game đã build.
+* [SHADERS-OCARINA.md](SHADERS-OCARINA.md) (FR): đo shader của một game nặng và cache trên thiết bị.
+* [SHADER-CHAIN-PORT.md](SHADER-CHAIN-PORT.md) (FR): chuyển stage 3 sang chuỗi shader của engine mới.
+* [SHADER-SPLIT-PORT-v153.md](SHADER-SPLIT-PORT-v153.md) (FR): chuyển bước tách shader.
+* [SHADER-CHAIN-PORT-v154.md](SHADER-CHAIN-PORT-v154.md) (FR) và [SHADER-SPLIT-PORT-v154.md](SHADER-SPLIT-PORT-v154.md) (FR): chuyển sang chuỗi shader v1.5.4.
+* [PLAN-ONDEVICE-AIR-COMPILER.md](PLAN-ONDEVICE-AIR-COMPILER.md) (FR): kế hoạch cho compiler `.metallib` chạy trên thiết bị (`ibuilder-air`).
 
-## Games and export
+## Game và xuất IPA
 
-* [DIRECT-ARCHIVE.md](DIRECT-ARCHIVE.md): playing a `.nsp` / `.xci` with its RomFS read in place, not extracted.
-* [DLC.md](DLC.md) (FR): updates and DLC, in the build and in the game.
-* [EXPORT-LIVECONTAINER.md](EXPORT-LIVECONTAINER.md) (FR): exporting a built game as an IPA for LiveContainer or SideStore.
+* [DIRECT-ARCHIVE.md](DIRECT-ARCHIVE.md): chạy game từ `.nsp` / `.xci` và đọc RomFS trực tiếp thay vì giải nén.
+* [DLC.md](DLC.md) (FR): update và DLC trong quá trình build và khi chơi.
+* [EXPORT-LIVECONTAINER.md](EXPORT-LIVECONTAINER.md) (FR): xuất game đã build thành IPA cho LiveContainer hoặc SideStore.
 
-## Reference (one document per part of the chain)
+## Tham khảo
 
-* [reference/pipeline.md](reference/pipeline.md): chain driver, C ABI, Mac CLI, memory design.
-* [reference/profile-and-nup.md](reference/profile-and-nup.md): profile derivation and the Switch 2 `.nup` container.
-* [reference/rewrite.md](reference/rewrite.md): the NSO module rewriter.
-* [reference/shaders.md](reference/shaders.md): stage 3, split to library.
-* [reference/shader-split.md](reference/shader-split.md): the shader split step.
-* [reference/assemble-sign-pack.md](reference/assemble-sign-pack.md): Mach-O assembler, signer, `.nxgame` packager.
-* [reference/mods.md](reference/mods.md): mods and cheats.
+Mỗi tài liệu dưới đây mô tả một phần của chuỗi xử lý:
+
+* [reference/pipeline.md](reference/pipeline.md): điều phối pipeline, C ABI, CLI trên Mac và thiết kế bộ nhớ.
+* [reference/profile-and-nup.md](reference/profile-and-nup.md): tạo profile và container `.nup` của Switch 2.
+* [reference/rewrite.md](reference/rewrite.md): bộ viết lại module NSO.
+* [reference/shaders.md](reference/shaders.md): stage 3, tách shader thành thư viện.
+* [reference/shader-split.md](reference/shader-split.md): bước tách shader.
+* [reference/assemble-sign-pack.md](reference/assemble-sign-pack.md): lắp ráp Mach-O, ký và đóng gói `.nxgame`.
+* [reference/mods.md](reference/mods.md): mod và cheat.

@@ -1,61 +1,61 @@
 # iBuilderNX
 
-**Play your Nintendo Switch games natively on iPhone and iPad — built right on your device, with no JIT and no PC required.**
+**Chơi game Nintendo Switch trực tiếp trên iPhone và iPad — build ngay trên thiết bị, không cần JIT hay máy tính.**
 
-iBuilderNX converts your own dumps into native ARM64 + Metal 4 games directly on iOS, powered by a Rust core and the [nxnative](https://github.com/seedds/nxnative) / [NX2Apple](https://github.com/LNPANDY/NX2Apple) engine.
+iBuilderNX chuyển các bản dump của bạn thành game ARM64 + Metal 4 chạy trực tiếp trên iOS, với lõi Rust và engine [nxnative](https://github.com/seedds/nxnative) / [NX2Apple](https://github.com/LNPANDY/NX2Apple).
 
 <p align="center">
-  <img src="docs/screenshots/ipad-library.png" width="520" alt="Library on iPad">
-  <img src="docs/screenshots/iphone-build.png" width="200" alt="Build tab on iPhone">
+  <img src="docs/screenshots/ipad-library.png" width="520" alt="Thư viện trên iPad">
+  <img src="docs/screenshots/iphone-build.png" width="200" alt="Mục Build trên iPhone">
 </p>
 
 > [!WARNING]
-> **No games, keys or firmware are included or downloaded.** Use iBuilderNX only with games and `prod.keys` dumped from your own console. Personal and educational use only — not affiliated with Nintendo or Apple.
+> **Ứng dụng không kèm theo và không tải game, khóa hay firmware.** Chỉ dùng iBuilderNX với game và `prod.keys` được dump từ máy chơi game của chính bạn. Chỉ dành cho mục đích cá nhân và giáo dục; không liên kết với Nintendo hay Apple.
 
-## Install
+## Cài đặt
 
-Add this source to **SideStore** or **AltStore** (updates iBuilder 0.1.x in place and keeps your saves and `prod.keys`):
+Thêm nguồn này vào **SideStore** hoặc **AltStore** (cập nhật iBuilder 0.1.x tại chỗ, giữ nguyên save và `prod.keys`):
 
 ```text
 https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json
 ```
 
-Or download the latest `.ipa` directly from [Releases](https://github.com/Absenti/iBuilder/releases).
+Hoặc tải `.ipa` mới nhất trực tiếp từ [Releases](https://github.com/Absenti/iBuilder/releases).
 
-## Highlights
+## Tính năng
 
-* **100% on-device conversion**: `.nsp`, `.xci`, `.nsz`, unpacked dump folders and `.nup` (Switch 2), with updates and DLC. Pause, resume and queue builds anytime.
-* **Native ARM64 & Metal 4**: ahead-of-time code rewriting, no JIT. Every shader is built before the first launch by default; one the game makes later is translated while you play, then kept.
-* **Flexible sources**: Files / iCloud Drive, a NAS over SFTP (Keychain-backed) or your local network. You choose the updates and DLC to add.
-* **Standalone IPA export**: any built game as its own `.ipa` for SideStore, AltStore or LiveContainer, with its settings, mods and controls ([guide](docs/EXPORT-LIVECONTAINER.md)).
-* **Full play experience**: controllers, vibration, a touch layout you can move to the edges, MetalFX and frame generation, per-game presets, Atmosphere mods, `.pchtxt` patches and cheats.
-* **Collections**: choose which game of a multi-game title to start.
-* **Experimental 32-bit games**: the app tries them and tells you so; they may not start, or may stop while you play.
-* **Built-in shader archive decoders** (Oodle, LZ5): the shaders of games that use these formats are read without your signing certificate.
-* **Nine languages**: English, French, German, Italian, Spanish, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.
+* **Chuyển đổi hoàn toàn trên thiết bị**: hỗ trợ `.nsp`, `.xci`, `.nsz`, thư mục dump đã giải nén và `.nup` (Switch 2), kèm update và DLC. Có thể tạm dừng, tiếp tục và xếp hàng build bất cứ lúc nào.
+* **ARM64 và Metal 4 gốc**: viết lại mã trước khi chạy, không dùng JIT. Mặc định, mọi shader được build trước lần chạy đầu; shader phát sinh trong game sẽ được dịch khi chơi và lưu lại.
+* **Nguồn linh hoạt**: ứng dụng Tệp / iCloud Drive, NAS qua SFTP (lưu thông tin trong Keychain) hoặc mạng nội bộ. Bạn chọn update và DLC muốn thêm.
+* **Xuất IPA độc lập**: xuất mỗi game đã build thành `.ipa` cho SideStore, AltStore hoặc LiveContainer, kèm cài đặt, mod và điều khiển riêng ([hướng dẫn](docs/EXPORT-LIVECONTAINER.md)).
+* **Trải nghiệm chơi đầy đủ**: tay cầm, rung, bố cục cảm ứng có thể kéo sát mép, MetalFX và tạo khung hình, preset theo game, mod Atmosphere, bản vá `.pchtxt` và cheat.
+* **Bộ sưu tập**: chọn game nào sẽ khởi chạy trong một tựa game có nhiều game.
+* **Game 32-bit thử nghiệm**: ứng dụng sẽ thử chạy và báo trạng thái; game có thể không mở được hoặc dừng giữa chừng.
+* **Giải mã kho shader tích hợp** (Oodle, LZ5): đọc shader của game dùng các định dạng này mà không cần chứng chỉ ký của bạn.
+* **10 ngôn ngữ**: tiếng Việt, Anh, Pháp, Đức, Ý, Tây Ban Nha, Bồ Đào Nha Brazil, Nhật, Hàn và Trung giản thể.
 
-## Requirements
+## Yêu cầu
 
-* **iPhone or iPad on iOS 26+** with an **A14 chip or newer** (Metal 4). Devices with 6 GB+ RAM and A17+ GPUs (native BC textures) give the best results.
-* **SideStore / AltStore** (or any signer preserving the `increased-memory-limit` entitlement).
-* **Experimental (v0.2.7)**: compatibility varies from game to game.
+* **iPhone hoặc iPad chạy iOS 26 trở lên**, dùng chip **A14 trở lên** (Metal 4). Máy có RAM từ 6 GB và GPU A17 trở lên (hỗ trợ texture BC gốc) cho kết quả tốt nhất.
+* **SideStore / AltStore** (hoặc công cụ ký ứng dụng giữ lại entitlement `increased-memory-limit`).
+* **Bản thử nghiệm (v0.2.7)**: mức tương thích tùy từng game.
 
-## Build from source
+## Build từ mã nguồn
 
-Requires macOS with Xcode 27 (Xcode 26.6 does not compile the app), Rust (`aarch64-apple-ios`), .NET 9 SDK, `cmake`, `xcodegen`, `ldid` and Python 3 (`brew install cmake ldid xcodegen`).
+Cần macOS với Xcode 27 (Xcode 26.6 không biên dịch được ứng dụng), Rust (`aarch64-apple-ios`), .NET 9 SDK, `cmake`, `xcodegen`, `ldid` và Python 3 (`brew install cmake ldid xcodegen`).
 
 ```bash
-./scripts/fetch-deps.sh device --app-only   # pinned third-party deps (zsign, OpenSSL, zstd, SPIRV-Cross, glslang)
-./scripts/fetch-engine-inputs.sh            # the prebuilt engine half of the app (host, shader bridge, game tables, fonts), checked by sha256
+./scripts/fetch-deps.sh device --app-only   # các dependency bên thứ ba đã ghim phiên bản (zsign, OpenSSL, zstd, SPIRV-Cross, glslang)
+./scripts/fetch-engine-inputs.sh            # phần engine build sẵn của ứng dụng (host, shader bridge, bảng game, font), kiểm tra bằng sha256
 export IBUILDER_ENGINE_NEXT_DM=$PWD/target/engine-inputs/engine
-./scripts/package-ipa.sh device             # builds, signs ad hoc and verifies the .ipa in dist/
+./scripts/package-ipa.sh device             # build, ký ad hoc và xác minh .ipa trong dist/
 ```
 
-If the engine archive is not published for this version, build that half yourself: see [docs/BUILDING.md](docs/BUILDING.md), also for simulator builds, tests and advanced options, or [docs/README.md](docs/README.md) for the full documentation.
+Nếu phiên bản này chưa có gói engine, hãy tự build phần đó: xem [docs/BUILDING.md](docs/BUILDING.md) để biết cách build cho simulator, chạy kiểm tra và các tùy chọn nâng cao; xem [docs/README.md](docs/README.md) để mở danh mục tài liệu.
 
-## Credits & License
+## Ghi công và giấy phép
 
-Built on [nxnative](https://github.com/seedds/nxnative) (MIT), [NX2Apple](https://github.com/LNPANDY/NX2Apple) (MIT), Ryujinx's shader translator, SPIRV-Cross, glslang, zsign, OpenSSL and zstd — see [NOTICE.md](NOTICE.md).  
-iBuilderNX is licensed under the [MIT License](LICENSE). Contributions welcome ([CONTRIBUTING.md](CONTRIBUTING.md)).
+Được xây dựng dựa trên [nxnative](https://github.com/seedds/nxnative) (MIT), [NX2Apple](https://github.com/LNPANDY/NX2Apple) (MIT), bộ dịch shader của Ryujinx, SPIRV-Cross, glslang, zsign, OpenSSL và zstd — xem [NOTICE.md](NOTICE.md).
+iBuilderNX phát hành theo [Giấy phép MIT](LICENSE). Hoan nghênh đóng góp ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
-<sub>"Nintendo" and "Switch" are trademarks of Nintendo.</sub>
+<sub>"Nintendo" và "Switch" là nhãn hiệu của Nintendo.</sub>

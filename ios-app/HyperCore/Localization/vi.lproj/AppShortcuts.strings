@@ -1,0 +1,4 @@
+/* Tiếng Việt — translated from the English localization. */
+"Optimiser le stockage dans ${applicationName}" = "Tối ưu hóa lưu trữ trong ${applicationName}";
+"Préparer les shaders dans ${applicationName}" = "Chuẩn bị shaders trong ${applicationName}";
+"Vérifier l'export IPA dans ${applicationName}" = "Kiểm tra xuất IPA trong ${applicationName}";

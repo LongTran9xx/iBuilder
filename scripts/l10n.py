@@ -3,7 +3,7 @@
 
   l10n.py extract --derived DIR            read the .stringsdata the Swift compiler wrote (SWIFT_EMIT_LOC_STRINGS=YES) under DIR,
                                            write Localization/keys.tsv and regenerate fr.lproj/*.strings as identity
-  l10n.py check [--langs en es zh-Hans fr] compare each language's files with keys.tsv (no build needed: fast)
+  l10n.py check [--langs en vi es zh-Hans fr] compare each language's files with keys.tsv (no build needed: fast)
 
 keys.tsv, one row per key, UTF-8, tab separated, sorted by (table, key), first line is the header:
 
@@ -35,7 +35,7 @@ LOC = os.path.join(APP, 'Localization')
 KEYS = os.path.join(LOC, 'keys.tsv')
 INFO_PLIST = os.path.join(APP, 'Support', 'Info.plist')
 SOURCE_LANG = 'fr'
-LANGS = ['en', 'es', 'de', 'it', 'pt-BR', 'ja', 'ko', 'zh-Hans']
+LANGS = ['en', 'vi', 'es', 'de', 'it', 'pt-BR', 'ja', 'ko', 'zh-Hans']
 TABLES = ['Localizable', 'AppShortcuts', 'InfoPlist']
 
 # printf-style specifiers: %@ %lld %d %u %f %.1f %02d %1$@ %%  (flags / width / precision are layout, not type)

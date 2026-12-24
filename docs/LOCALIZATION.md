@@ -1,12 +1,12 @@
 # Localization
 
-The app speaks English (development language), French, Spanish, German, Italian, Brazilian Portuguese, Japanese, Korean and Simplified Chinese. A device language the app does not list gets
+The app speaks English (development language), French, Vietnamese, Spanish, German, Italian, Brazilian Portuguese, Japanese, Korean and Simplified Chinese. A device language the app does not list gets
 **English** (`CFBundleDevelopmentRegion = en`; any Portuguese gets `pt-BR`).
 
-* **One file per language**: `ios-app/HyperCore/Localization/{en,fr,es,de,it,pt-BR,ja,ko,zh-Hans}.lproj/{Localizable,AppShortcuts,InfoPlist}.strings`
+* **One file per language**: `ios-app/HyperCore/Localization/{en,fr,vi,es,de,it,pt-BR,ja,ko,zh-Hans}.lproj/{Localizable,AppShortcuts,InfoPlist}.strings`
   (classic `.strings`, no `.xcstrings` catalog).
 * **The keys are the French source strings, unchanged.** `fr.lproj` maps every key to itself and is generated; never edit it.
-  `en`, `es`, `de`, `it`, `pt-BR`, `ja`, `ko`, `zh-Hans` are translated from `Localization/keys.tsv`. A key missing from a language shows its French key.
+  `en`, `vi`, `es`, `de`, `it`, `pt-BR`, `ja`, `ko`, `zh-Hans` are translated from `Localization/keys.tsv`. A key missing from a language shows its French key.
 * The language follows iOS (Settings > iBuilderNX > Language) unless the app's own Réglages › « Langue » menu picks one: it writes the app's
   `AppleLanguages` (plus `AppLanguageChoice`), « Système » removes both; `Bundle.main` reads it at launch, so the change shows after a relaunch
   (`AppLanguageLogic`). Each game's language is a separate row of its settings (`DM_LANG`, `GameLanguageLogic`).
@@ -28,6 +28,10 @@ English: **shader**, **build** (« le build », « el build »), **log/logs** (n
 **upscaler**, **MetalFX**, **buffer**, **stutter** (« anti-stutter »), **mod**, **DLC**, **cache**, **GPU/CPU**, **fps**, **AIR**, **Metal**, **NAS**, **RAM**.
 Ordinary words keep their translation (« images par seconde », « saccades », « parche », « caché » and « compilar » as a verb in Spanish are fine).
 Simplified Chinese follows the usual Chinese UI terms.
+
+Vietnamese keeps the terms players already use for the toolchain: **shader**, **build**, **log**, **pipeline**, **FrameGen**, **upscaler**,
+**MetalFX**, **buffer**, **mod**, **DLC**, **cache**, **GPU/CPU**, **fps**, **AIR**, **Metal**, **NAS**, **RAM**, **IPA** and **RomFS**.
+Actions and ordinary UI language are translated into Vietnamese.
 
 ## The two commands
 

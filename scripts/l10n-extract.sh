@@ -8,7 +8,7 @@
 # Writes
 #   ios-app/HyperCore/Localization/keys.tsv                       the key list: table, key, French source, specifiers, kind, where used
 #   ios-app/HyperCore/Localization/fr.lproj/{Localizable,AppShortcuts,InfoPlist}.strings   every key maps to itself (generated, never edited)
-# The columns of keys.tsv are described at the top of scripts/l10n.py.  Phase 3 (the translators) fills en / es / zh-Hans from it;
+# The columns of keys.tsv are described at the top of scripts/l10n.py.  Translators fill the language catalogs from it;
 # scripts/check-l10n.sh compares their files with it.
 #
 # Why not `xcodebuild -exportLocalizations`: it builds the project for the device SDK and links it, and the Rust core, the C shim and the

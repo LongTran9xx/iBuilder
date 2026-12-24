@@ -1,0 +1,6 @@
+/* Tiếng Việt — translated from the English localization. */
+"CFBundleDisplayName" = "iBuilderNX";
+"CFBundleName" = "iBuilderNX";
+"NSBluetoothAlwaysUsageDescription" = "iBuilderNX sử dụng Bluetooth để kết nối bộ điều khiển Nintendo Switch 2 (Joy-Con 2 và Pro Controller 2).";
+"NSLocalNetworkUsageDescription" = "iBuilderNX sử dụng mạng cục bộ cho nhiều người chơi cục bộ (tìm những người chơi khác trên cùng một Wi-Fi) và để truy cập máy chủ trò chơi HyperForge có địa chỉ bạn nhập.";
+"NSPhotoLibraryAddUsageDescription" = "iBuilderNX lưu ảnh chụp màn hình và video bạn chụp từ menu trò chơi vào ứng dụng Ảnh. Ứng dụng không đọc thư viện ảnh của bạn.";

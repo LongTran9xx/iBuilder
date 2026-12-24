@@ -226,7 +226,7 @@ enum ScreenShapeLogic {
 
 enum AppLanguageLogic {
     /// The languages the app ships (`Localization/<code>.lproj`), in the picker's order.
-    static let codes = ["fr", "en", "es", "de", "it", "pt-BR", "ja", "ko", "zh-Hans"]
+    static let codes = ["fr", "en", "vi", "es", "de", "it", "pt-BR", "ja", "ko", "zh-Hans"]
     /// UserDefaults' list that `Bundle.main` reads at launch: written for a choice, removed for « Système ».
     static let defaultsKey = "AppleLanguages"
     /// The app's own record of the choice (AppleLanguages alone cannot tell a choice from iOS's list).
@@ -264,8 +264,9 @@ enum AppLanguageLogic {
         return "en"
     }
 
-    /// A shipped language written in itself: « Français », « English », « Español », « Deutsch », « 日本語 », « 简体中文 ».
+    /// A shipped language written in itself: « Français », « English », « Tiếng Việt », « Español », « Deutsch », « 日本語 », « 简体中文 ».
     static func ownName(_ code: String) -> String {
+        if code == "vi" { return "Tiếng Việt" }
         let n = Locale(identifier: code).localizedString(forIdentifier: code) ?? code
         return n.prefix(1).uppercased() + n.dropFirst()
     }
