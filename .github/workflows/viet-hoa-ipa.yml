@@ -1,0 +1,49 @@
+name: Viet hoa IPA
+
+# Lấy IPA chính thức của Absenti/iBuilder, chèn vi.lproj trong repo này, đóng gói lại.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/viet-hoa-ipa.yml"
+      - "ios-app/HyperCore/Localization/vi.lproj/**"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Phiên bản gốc"
+        required: true
+        default: "0.2.7"
+
+permissions:
+  contents: read
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chèn tiếng Việt
+        env:
+          VERSION: ${{ inputs.version || '0.2.7' }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -o goc.ipa "https://github.com/Absenti/iBuilder/releases/download/v$VERSION/iBuilder-$VERSION.ipa"
+          unzip -q goc.ipa -d work
+          app=work/Payload/HyperCore.app
+          cp -R ios-app/HyperCore/Localization/vi.lproj "$app/"
+          python3 - "$app/Info.plist" <<'PY'
+          import plistlib, sys
+          path = sys.argv[1]
+          with open(path, 'rb') as f:
+              p = plistlib.load(f)
+          langs = p.setdefault('CFBundleLocalizations', [])
+          if 'vi' not in langs:
+              langs.append('vi')
+          with open(path, 'wb') as f:
+              plistlib.dump(p, f, fmt=plistlib.FMT_BINARY)
+          PY
+          (cd work && zip -qry "../iBuilder-$VERSION-vi.ipa" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iBuilder-vi
+          path: "*-vi.ipa"
